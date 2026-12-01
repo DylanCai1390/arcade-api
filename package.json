@@ -1,0 +1,25 @@
+{
+  "name": "arcade-api",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Hono API for the Battleship game in Wenjun Cai’s Arcade.",
+  "type": "module",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch --env-file=.env server.js"
+  },
+  "author": "Wenjun Cai",
+  "license": "MIT",
+  "engines": {
+    "node": ">=22.17"
+  },
+  "dependencies": {
+    "@hono/node-server": "^2.1.11",
+    "@hono/zod-validator": "^0.9.1",
+    "@wenjuncai1390/arcade-core": "^1.2.0",
+    "bcrypt": "^6.0.0",
+    "hono": "^4.13.23",
+    "mongodb": "^7.9.1",
+    "zod": "^4.6.7"
+  }
+}
