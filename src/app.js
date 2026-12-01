@@ -2,6 +2,7 @@ import { Hono } from 'hono';
 import { HTTPException } from 'hono/http-exception';
 import { logger } from 'hono/logger';
 import { auth } from './routes/auth.js';
+import { gameRoutes } from './routes/games.js';
 import { loadUser } from './session.js';
 
 export const app = new Hono();
@@ -10,6 +11,7 @@ app.use(logger());
 app.use('/api/*', loadUser);
 
 app.route('/api/auth', auth);
+app.route('/api/games', gameRoutes);
 
 app.notFound((c) => c.json({ error: 'Not found' }, 404));
 
