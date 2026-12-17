@@ -2,6 +2,7 @@ import { Hono } from 'hono';
 import { HTTPException } from 'hono/http-exception';
 import { logger } from 'hono/logger';
 import { auth } from './routes/auth.js';
+import { github } from './routes/github.js';
 import { gameRoutes } from './routes/games.js';
 import { diceRoutes, diceServiceRoutes } from './routes/dice.js';
 import { loadUser } from './session.js';
@@ -12,6 +13,7 @@ app.use(logger());
 app.use('/api/*', loadUser);
 
 app.route('/api/auth', auth);
+app.route('/api/auth/github', github);
 app.route('/api/games', gameRoutes);
 app.route('/api/dice', diceRoutes);
 app.route('/api/service/dice', diceServiceRoutes);

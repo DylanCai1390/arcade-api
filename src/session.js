@@ -1,5 +1,17 @@
+import { randomBytes } from 'node:crypto';
 import { createMiddleware } from 'hono/factory';
 import { sessions, users } from './db.js';
+
+const SESSION_LENGTH_MS = 7 * 24 * 60 * 60 * 1000;
+
+export const toUser = (user) => ({ id: user._id.toString(), email: user.email });
+
+export async function createSession(user) {
+  const token = randomBytes(32).toString('base64url');
+  const expiresAt = new Date(Date.now() + SESSION_LENGTH_MS);
+  await sessions.insertOne({ _id: token, userId: user._id, expiresAt });
+  return { user: toUser(user), token, expiresAt };
+}
 
 export const loadUser = createMiddleware(async (c, next) => {
   const header = c.req.header('Authorization') ?? '';
