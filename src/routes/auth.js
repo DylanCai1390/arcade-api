@@ -4,6 +4,7 @@ import bcrypt from 'bcrypt';
 import { z } from 'zod';
 import { sessions, users } from '../db.js';
 import { requireUser } from '../session.js';
+import { createTicket } from '../ticket.js';
 import { validate } from '../validate.js';
 
 const SESSION_LENGTH_MS = 7 * 24 * 60 * 60 * 1000;
@@ -57,4 +58,8 @@ auth.post('/logout', requireUser, async (c) => {
 
 auth.get('/me', requireUser, (c) => {
   return c.json({ user: toUser(c.get('user')) }, 200);
+});
+
+auth.post('/ticket', requireUser, (c) => {
+  return c.json({ ticket: createTicket(c.get('user')) }, 201);
 });
