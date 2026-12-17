@@ -16,7 +16,7 @@
   "dependencies": {
     "@hono/node-server": "^2.1.11",
     "@hono/zod-validator": "^0.9.1",
-    "@wenjuncai1390/arcade-core": "^1.2.0",
+    "@wenjuncai1390/arcade-core": "^1.3.0",
     "bcrypt": "^6.0.0",
     "hono": "^4.13.23",
     "mongodb": "^7.9.1",
