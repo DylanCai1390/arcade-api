@@ -6,6 +6,7 @@ const db = client.db();
 export const users = db.collection('users');
 export const sessions = db.collection('sessions');
 export const games = db.collection('games');
+export const diceGames = db.collection('diceGames');
 
 export async function connect() {
   await client.connect();

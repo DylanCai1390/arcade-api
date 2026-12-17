@@ -3,6 +3,7 @@ import { HTTPException } from 'hono/http-exception';
 import { logger } from 'hono/logger';
 import { auth } from './routes/auth.js';
 import { gameRoutes } from './routes/games.js';
+import { diceRoutes, diceServiceRoutes } from './routes/dice.js';
 import { loadUser } from './session.js';
 
 export const app = new Hono();
@@ -12,6 +13,8 @@ app.use('/api/*', loadUser);
 
 app.route('/api/auth', auth);
 app.route('/api/games', gameRoutes);
+app.route('/api/dice', diceRoutes);
+app.route('/api/service/dice', diceServiceRoutes);
 
 app.notFound((c) => c.json({ error: 'Not found' }, 404));
 

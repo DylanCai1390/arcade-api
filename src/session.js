@@ -23,3 +23,11 @@ export const requireUser = createMiddleware(async (c, next) => {
   }
   await next();
 });
+
+export const requireService = createMiddleware(async (c, next) => {
+  const secret = process.env.SERVICE_SECRET;
+  if (!secret || c.req.header('X-Service-Secret') !== secret) {
+    return c.json({ error: 'Only the realtime service can use this endpoint' }, 401);
+  }
+  await next();
+});
